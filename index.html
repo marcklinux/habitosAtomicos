@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Hábitos</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Gestor de Hábitos</h1>
+        <form class="habit-form" id="habit-form">
+            <div class="form-field">
+                <label for="habit-name">Nombre de la tarea</label>
+                <input id="habit-name" name="habit" type="text" maxlength="80" placeholder="Ej. Leer 20 minutos" required>
+                <p class="form-error" id="name-error" role="alert" hidden></p>
+            </div>
+            <div class="form-field">
+                <label for="habit-description">Descripción de la tarea</label>
+                <textarea id="habit-description" name="description" rows="3" maxlength="240" placeholder="Añade algunos detalles" required></textarea>
+            </div>
+            <div class="form-field">
+                <label for="habit-normal">Mi tarea normal o completa</label>
+                <textarea id="habit-normal" name="normal" rows="2" maxlength="240" placeholder="Ej. leer 20 minutos" required></textarea>
+            </div>
+            <div class="form-field">
+                <label for="habit-minimum">Mi mínimo para esta tarea</label>
+                <textarea id="habit-minimum" name="minimum" rows="2" maxlength="160" placeholder="Ej. leer solo una página" required></textarea>
+            </div>
+            <fieldset class="emoji-picker">
+                <legend>Elige un icono para la tarea</legend>
+                <div class="emoji-options">
+                    <label class="emoji-option"><input type="radio" name="emoji" value="✨" aria-label="General" checked><span aria-hidden="true">✨</span><span class="emoji-option-name">General</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="📚" aria-label="Lectura"><span aria-hidden="true">📚</span><span class="emoji-option-name">Lectura</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🏃" aria-label="Movimiento"><span aria-hidden="true">🏃</span><span class="emoji-option-name">Movimiento</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="💧" aria-label="Agua"><span aria-hidden="true">💧</span><span class="emoji-option-name">Agua</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🧘" aria-label="Bienestar"><span aria-hidden="true">🧘</span><span class="emoji-option-name">Bienestar</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="✍️" aria-label="Escritura"><span aria-hidden="true">✍️</span><span class="emoji-option-name">Escritura</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🥗" aria-label="Alimentación"><span aria-hidden="true">🥗</span><span class="emoji-option-name">Alimentación</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🌱" aria-label="Naturaleza"><span aria-hidden="true">🌱</span><span class="emoji-option-name">Naturaleza</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎨" aria-label="Creatividad"><span aria-hidden="true">🎨</span><span class="emoji-option-name">Creatividad</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎸" aria-label="Guitarra"><span aria-hidden="true">🎸</span><span class="emoji-option-name">Guitarra</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎹" aria-label="Piano"><span aria-hidden="true">🎹</span><span class="emoji-option-name">Piano</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="💻" aria-label="Programación"><span aria-hidden="true">💻</span><span class="emoji-option-name">Programación</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎧" aria-label="Música"><span aria-hidden="true">🎧</span><span class="emoji-option-name">Música</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎤" aria-label="Canto"><span aria-hidden="true">🎤</span><span class="emoji-option-name">Canto</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🎮" aria-label="Videojuegos"><span aria-hidden="true">🎮</span><span class="emoji-option-name">Videojuegos</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="📖" aria-label="Estudio"><span aria-hidden="true">📖</span><span class="emoji-option-name">Estudio</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="💼" aria-label="Trabajo"><span aria-hidden="true">💼</span><span class="emoji-option-name">Trabajo</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🧠" aria-label="Aprendizaje"><span aria-hidden="true">🧠</span><span class="emoji-option-name">Aprendizaje</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🏋️" aria-label="Gimnasio"><span aria-hidden="true">🏋️</span><span class="emoji-option-name">Gimnasio</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🚶" aria-label="Caminar"><span aria-hidden="true">🚶</span><span class="emoji-option-name">Caminar</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🚴" aria-label="Ciclismo"><span aria-hidden="true">🚴</span><span class="emoji-option-name">Ciclismo</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🕺" aria-label="Baile"><span aria-hidden="true">🕺</span><span class="emoji-option-name">Baile</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🍳" aria-label="Cocina"><span aria-hidden="true">🍳</span><span class="emoji-option-name">Cocina</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🧹" aria-label="Limpieza"><span aria-hidden="true">🧹</span><span class="emoji-option-name">Limpieza</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🧺" aria-label="Lavandería"><span aria-hidden="true">🧺</span><span class="emoji-option-name">Lavandería</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🛒" aria-label="Compras"><span aria-hidden="true">🛒</span><span class="emoji-option-name">Compras</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="💊" aria-label="Salud"><span aria-hidden="true">💊</span><span class="emoji-option-name">Salud</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="😴" aria-label="Sueño"><span aria-hidden="true">😴</span><span class="emoji-option-name">Sueño</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="💰" aria-label="Finanzas"><span aria-hidden="true">💰</span><span class="emoji-option-name">Finanzas</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🐾" aria-label="Mascotas"><span aria-hidden="true">🐾</span><span class="emoji-option-name">Mascotas</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="👪" aria-label="Familia"><span aria-hidden="true">👪</span><span class="emoji-option-name">Familia</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="✈️" aria-label="Viajes"><span aria-hidden="true">✈️</span><span class="emoji-option-name">Viajes</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🪴" aria-label="Jardinería"><span aria-hidden="true">🪴</span><span class="emoji-option-name">Jardinería</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="📝" aria-label="Organización"><span aria-hidden="true">📝</span><span class="emoji-option-name">Organización</span></label>
+                    <label class="emoji-option"><input type="radio" name="emoji" value="🙏" aria-label="Gratitud"><span aria-hidden="true">🙏</span><span class="emoji-option-name">Gratitud</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="day-picker">
+                <legend>Días que la haré</legend>
+                <div class="day-options">
+                    <label><input type="checkbox" name="days" value="Lunes"> Lunes</label>
+                    <label><input type="checkbox" name="days" value="Martes"> Martes</label>
+                    <label><input type="checkbox" name="days" value="Miércoles"> Miércoles</label>
+                    <label><input type="checkbox" name="days" value="Jueves"> Jueves</label>
+                    <label><input type="checkbox" name="days" value="Viernes"> Viernes</label>
+                    <label><input type="checkbox" name="days" value="Sábado"> Sábado</label>
+                    <label><input type="checkbox" name="days" value="Domingo"> Domingo</label>
+                </div>
+                <p class="form-error" id="days-error" role="alert"></p>
+            </fieldset>
+            <div class="form-actions">
+                <button id="submit-task-button" type="submit">Agregar tarea</button>
+                <button class="cancel-edit-button" id="cancel-edit-button" type="button" hidden>Cancelar edición</button>
+            </div>
+        </form>
+        <p class="storage-warning" id="storage-warning" role="status" aria-live="polite"></p>
+        <nav class="dashboard-tabs" role="tablist" aria-label="Periodo del tablero">
+            <button class="dashboard-tab" id="tab-day" type="button" role="tab" aria-selected="true" aria-controls="panel-day" data-view="day">Día</button>
+            <button class="dashboard-tab" id="tab-week" type="button" role="tab" aria-selected="false" aria-controls="panel-week" data-view="week" tabindex="-1">Semana</button>
+            <button class="dashboard-tab" id="tab-month" type="button" role="tab" aria-selected="false" aria-controls="panel-month" data-view="month" tabindex="-1">Mes</button>
+        </nav>
+
+        <main class="dashboard-panels">
+            <section class="dashboard-panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day">
+                <section class="period-summary" aria-labelledby="day-heading">
+                    <div class="period-summary-heading">
+                        <div>
+                            <h2 id="day-heading">Avance del día</h2>
+                            <p class="period-caption" id="day-caption"></p>
+                        </div>
+                        <p class="progress-value" data-progress-value="day">0%</p>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="Avance del día" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar="day">
+                        <div class="progress-bar-fill" data-progress-fill="day" style="width: 0%;"></div>
+                    </div>
+                    <p class="progress-detail" data-progress-detail="day"></p>
+                </section>
+                <div class="daily-task-list" id="daily-tasks"></div>
+            </section>
+
+            <section class="dashboard-panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+                <section class="period-summary" aria-labelledby="week-heading">
+                    <div class="period-summary-heading">
+                        <div>
+                            <h2 id="week-heading">Avance semanal</h2>
+                            <p class="period-caption" id="week-caption"></p>
+                        </div>
+                        <p class="progress-value" data-progress-value="week">0%</p>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="Avance semanal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar="week">
+                        <div class="progress-bar-fill" data-progress-fill="week" style="width: 0%;"></div>
+                    </div>
+                    <p class="progress-detail" data-progress-detail="week"></p>
+                </section>
+                <h2 class="board-heading">Plan semanal</h2>
+                <div class="week-calendar-scroll">
+                    <div class="week-calendar"></div>
+                </div>
+            </section>
+
+            <section class="dashboard-panel" id="panel-month" role="tabpanel" aria-labelledby="tab-month" hidden>
+                <section class="period-summary" aria-labelledby="month-heading">
+                    <div class="period-summary-heading">
+                        <div>
+                            <h2 id="month-heading">Progreso del mes</h2>
+                            <p class="period-caption" id="month-caption"></p>
+                        </div>
+                        <p class="progress-value" data-progress-value="month">0%</p>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="Progreso del mes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar="month">
+                        <div class="progress-bar-fill" data-progress-fill="month" style="width: 0%;"></div>
+                    </div>
+                    <p class="progress-detail" data-progress-detail="month"></p>
+                </section>
+                <h2 class="board-heading" id="month-label"></h2>
+                <div class="month-calendar-scroll">
+                    <div class="month-calendar" id="month-calendar"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        const storageKey = 'gestor-habitos.tasks.v1';
+        const habitForm = document.querySelector('#habit-form');
+        const habitName = document.querySelector('#habit-name');
+        const habitDescription = document.querySelector('#habit-description');
+        const habitNormal = document.querySelector('#habit-normal');
+        const habitMinimum = document.querySelector('#habit-minimum');
+        const defaultTaskEmoji = '✨';
+        const taskEmojis = [...habitForm.querySelectorAll('input[name="emoji"]')]
+            .map((emojiInput) => emojiInput.value);
+        const nameError = document.querySelector('#name-error');
+        const dailyTaskList = document.querySelector('#daily-tasks');
+        const weekCalendar = document.querySelector('.week-calendar');
+        const monthCalendar = document.querySelector('#month-calendar');
+        const monthLabel = document.querySelector('#month-label');
+        const daysError = document.querySelector('#days-error');
+        const storageWarning = document.querySelector('#storage-warning');
+        const dashboardTabs = document.querySelector('.dashboard-tabs');
+        const dashboardPanels = document.querySelector('.dashboard-panels');
+        const submitTaskButton = document.querySelector('#submit-task-button');
+        const cancelEditButton = document.querySelector('#cancel-edit-button');
+        const weekdays = [...habitForm.querySelectorAll('input[name="days"]')]
+            .map((day) => day.value);
+        let tasks = loadTasks();
+        let editingTaskId = null;
+        let renderedDateKey = getDateKey(new Date());
+
+        function loadTasks() {
+            try {
+                const savedTasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+                if (!Array.isArray(savedTasks)) return [];
+
+                const validTasks = savedTasks
+                    .filter((task) => task &&
+                        typeof task.id === 'string' &&
+                        typeof task.name === 'string' &&
+                        typeof task.description === 'string' &&
+                        typeof task.normal === 'string' &&
+                        typeof task.minimum === 'string' &&
+                        Array.isArray(task.days) &&
+                        task.days.some((day) => weekdays.includes(day)))
+                    .map((task) => {
+                        const savedProgress = task.progress && typeof task.progress === 'object' && !Array.isArray(task.progress)
+                            ? task.progress
+                            : {};
+                        const progress = Object.fromEntries(Object.entries(savedProgress).filter(([dateKey, state]) =>
+                            /^\d{4}-\d{2}-\d{2}$/.test(dateKey) && ['minimum', 'complete'].includes(state)));
+                        const createdAt = /^\d{4}-\d{2}-\d{2}$/.test(task.createdAt)
+                            ? task.createdAt
+                            : Object.keys(progress).sort()[0] || getDateKey(new Date());
+
+                        return {
+                            ...task,
+                            createdAt,
+                            emoji: taskEmojis.includes(task.emoji) ? task.emoji : defaultTaskEmoji,
+                            days: [...new Set(task.days.filter((day) => weekdays.includes(day)))],
+                            progress
+                        };
+                    });
+
+                const uniqueTasks = new Map();
+                for (const task of validTasks) {
+                    const taskNameKey = normalizeTaskName(task.name);
+                    const existingTask = uniqueTasks.get(taskNameKey);
+
+                    if (!existingTask) {
+                        uniqueTasks.set(taskNameKey, task);
+                        continue;
+                    }
+
+                    existingTask.createdAt = existingTask.createdAt < task.createdAt
+                        ? existingTask.createdAt
+                        : task.createdAt;
+                    existingTask.days = [...new Set([...existingTask.days, ...task.days])];
+                    for (const [dateKey, state] of Object.entries(task.progress)) {
+                        if (state === 'complete' || existingTask.progress[dateKey] !== 'complete') {
+                            existingTask.progress[dateKey] = state;
+                        }
+                    }
+                }
+
+                const deduplicatedTasks = [...uniqueTasks.values()];
+                if (deduplicatedTasks.length < validTasks.length) {
+                    try {
+                        localStorage.setItem(storageKey, JSON.stringify(deduplicatedTasks));
+                    } catch {
+                        storageWarning.textContent = 'Se ocultaron las tareas repetidas, pero no se pudo guardar la limpieza local.';
+                    }
+                }
+                return deduplicatedTasks;
+            } catch {
+                storageWarning.textContent = 'No se pudo leer el almacenamiento local; revisa la configuración de privacidad del navegador.';
+                return [];
+            }
+        }
+
+        function saveTasks() {
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(tasks));
+                storageWarning.textContent = '';
+            } catch {
+                storageWarning.textContent = 'No se pudieron guardar los cambios en este navegador.';
+            }
+        }
+
+        function getDateKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function normalizeTaskName(name) {
+            return name.trim().normalize('NFC').toLocaleLowerCase('es');
+        }
+
+        function getWeekColumns(referenceDate = new Date()) {
+            const monday = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate());
+            monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+            const todayKey = getDateKey(referenceDate);
+
+            return weekdays.map((day, index) => {
+                const date = new Date(monday);
+                date.setDate(monday.getDate() + index);
+                const dateKey = getDateKey(date);
+
+                return { day, date, dateKey, isToday: dateKey === todayKey };
+            });
+        }
+
+        function getMonthDates(referenceDate = new Date()) {
+            const year = referenceDate.getFullYear();
+            const month = referenceDate.getMonth();
+            const todayKey = getDateKey(referenceDate);
+            const numberOfDays = new Date(year, month + 1, 0).getDate();
+
+            return Array.from({ length: numberOfDays }, (_, index) => {
+                const date = new Date(year, month, index + 1);
+                return {
+                    day: weekdays[(date.getDay() + 6) % 7],
+                    date,
+                    dateKey: getDateKey(date),
+                    isToday: getDateKey(date) === todayKey
+                };
+            });
+        }
+
+        function setTaskLabel(element, task) {
+            const icon = document.createElement('span');
+            icon.className = 'task-emoji';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = task.emoji || defaultTaskEmoji;
+            element.append(icon, document.createTextNode(task.name));
+        }
+
+        function createCalendarTask(task, column) {
+            const taskEntry = document.createElement('article');
+            const taskName = document.createElement('p');
+            const taskNormal = document.createElement('p');
+            const taskMinimum = document.createElement('p');
+            const taskStatus = document.createElement('p');
+            const taskActions = document.createElement('div');
+            const minimumButton = document.createElement('button');
+            const completeButton = document.createElement('button');
+            const editButton = document.createElement('button');
+            const state = task.progress[column.dateKey] || 'pending';
+            const statusLabels = {
+                pending: 'Pendiente',
+                minimum: 'Mínimo realizado',
+                complete: 'Tarea completa realizada'
+            };
+
+            taskEntry.className = 'calendar-task';
+            taskEntry.dataset.taskId = task.id;
+            taskEntry.dataset.dateKey = column.dateKey;
+            taskEntry.dataset.state = state;
+            taskName.className = 'calendar-task-name';
+            setTaskLabel(taskName, task);
+            taskNormal.className = 'calendar-task-normal';
+            taskNormal.textContent = `Normal: ${task.normal}`;
+            taskMinimum.className = 'calendar-task-minimum';
+            taskMinimum.textContent = `Mínimo: ${task.minimum}`;
+            taskStatus.className = 'calendar-task-status';
+            taskStatus.textContent = statusLabels[state];
+            taskActions.className = 'calendar-task-actions';
+            minimumButton.type = 'button';
+            minimumButton.className = 'task-level-button';
+            minimumButton.dataset.level = 'minimum';
+            minimumButton.setAttribute('aria-pressed', String(state === 'minimum'));
+            minimumButton.disabled = !column.isToday;
+            minimumButton.textContent = 'Hice el mínimo';
+            completeButton.type = 'button';
+            completeButton.className = 'task-level-button';
+            completeButton.dataset.level = 'complete';
+            completeButton.setAttribute('aria-pressed', String(state === 'complete'));
+            completeButton.disabled = !column.isToday;
+            completeButton.textContent = 'Hice la tarea completa';
+            editButton.type = 'button';
+            editButton.className = 'task-edit-button';
+            editButton.dataset.action = 'edit';
+            editButton.dataset.taskId = task.id;
+            editButton.setAttribute('aria-label', `Editar ${task.name}`);
+            editButton.textContent = 'Editar tarea';
+            taskActions.append(minimumButton, completeButton, editButton);
+            taskEntry.append(taskName, taskNormal, taskMinimum, taskStatus, taskActions);
+            return taskEntry;
+        }
+
+        function renderCalendar(columns) {
+            weekCalendar.replaceChildren();
+
+            for (const column of columns) {
+                const dayColumn = document.createElement('section');
+                const dayHeading = document.createElement('h3');
+                const dayName = document.createElement('span');
+                const dateLabel = document.createElement('time');
+                const taskList = document.createElement('div');
+                const dayTasks = tasks.filter((task) => task.days.includes(column.day) && column.dateKey >= task.createdAt);
+
+                dayColumn.className = column.isToday ? 'calendar-day is-today' : 'calendar-day';
+                dayColumn.dataset.day = column.day;
+                dayColumn.dataset.dateKey = column.dateKey;
+                if (column.isToday) dayColumn.setAttribute('aria-current', 'date');
+                dayName.textContent = column.day;
+                dateLabel.className = 'calendar-date';
+                dateLabel.setAttribute('datetime', column.dateKey);
+                dateLabel.textContent = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' }).format(column.date);
+                dayHeading.append(dayName, dateLabel);
+                if (column.isToday) {
+                    const todayIndicator = document.createElement('span');
+                    todayIndicator.className = 'today-indicator';
+                    todayIndicator.textContent = 'Hoy';
+                    dayHeading.append(todayIndicator);
+                }
+                taskList.className = 'calendar-tasks';
+
+                if (dayTasks.length === 0) {
+                    const emptyMessage = document.createElement('p');
+                    emptyMessage.className = 'calendar-empty';
+                    emptyMessage.textContent = 'Sin tareas';
+                    taskList.append(emptyMessage);
+                } else {
+                    dayTasks.forEach((task) => taskList.append(createCalendarTask(task, column)));
+                }
+
+                dayColumn.append(dayHeading, taskList);
+                weekCalendar.append(dayColumn);
+            }
+        }
+
+        function renderDailyTasks(todayColumn) {
+            dailyTaskList.replaceChildren();
+            const todayTasks = tasks.filter((task) => task.days.includes(todayColumn.day) && todayColumn.dateKey >= task.createdAt);
+
+            if (todayTasks.length === 0) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'daily-empty';
+                emptyMessage.textContent = 'No hay tareas programadas para hoy.';
+                dailyTaskList.append(emptyMessage);
+                return;
+            }
+
+            todayTasks.forEach((task) => dailyTaskList.append(createCalendarTask(task, todayColumn)));
+        }
+
+        function renderMonthCalendar(referenceDate, dates) {
+            const shortWeekdays = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+            const firstDayOffset = (dates[0].date.getDay() + 6) % 7;
+            const monthName = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' }).format(referenceDate);
+
+            monthLabel.textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+            monthCalendar.replaceChildren();
+
+            shortWeekdays.forEach((weekday) => {
+                const heading = document.createElement('div');
+                heading.className = 'month-weekday';
+                heading.textContent = weekday;
+                monthCalendar.append(heading);
+            });
+
+            for (let index = 0; index < firstDayOffset; index += 1) {
+                const spacer = document.createElement('div');
+                spacer.className = 'month-day-spacer';
+                spacer.setAttribute('aria-hidden', 'true');
+                monthCalendar.append(spacer);
+            }
+
+            for (const dateColumn of dates) {
+                const dayCell = document.createElement('section');
+                const dateLabel = document.createElement('time');
+                const dayTasks = tasks.filter((task) => task.days.includes(dateColumn.day) && dateColumn.dateKey >= task.createdAt);
+
+                dayCell.className = dateColumn.isToday ? 'month-day is-today' : 'month-day';
+                if (dateColumn.isToday) dayCell.setAttribute('aria-current', 'date');
+                dateLabel.setAttribute('datetime', dateColumn.dateKey);
+                dateLabel.textContent = dateColumn.date.getDate();
+                dayCell.append(dateLabel);
+
+                if (dayTasks.length === 0) {
+                    dayCell.classList.add('is-empty');
+                } else {
+                    const taskList = document.createElement('div');
+                    taskList.className = 'month-day-tasks';
+
+                    dayTasks.forEach((task) => {
+                        const taskItem = document.createElement('div');
+                        const taskName = document.createElement('span');
+                        const taskStatus = document.createElement('span');
+                        const taskActions = document.createElement('div');
+                        const editButton = document.createElement('button');
+                        const state = task.progress[dateColumn.dateKey] || 'pending';
+                        const statusLabels = {
+                            pending: 'Pendiente',
+                            minimum: 'Mínimo',
+                            complete: 'Completa'
+                        };
+
+                        taskItem.className = `month-task is-${state}`;
+                        taskItem.dataset.taskId = task.id;
+                        taskName.className = 'month-task-name';
+                        setTaskLabel(taskName, task);
+                        taskStatus.className = 'month-task-status';
+                        taskStatus.textContent = statusLabels[state];
+                        taskActions.className = 'month-task-actions';
+                        editButton.type = 'button';
+                        editButton.className = 'task-edit-button';
+                        editButton.dataset.action = 'edit';
+                        editButton.dataset.taskId = task.id;
+                        editButton.setAttribute('aria-label', `Editar ${task.name}`);
+                        editButton.textContent = 'Editar';
+                        taskActions.append(taskStatus, editButton);
+                        taskItem.append(taskName, taskActions);
+                        taskList.append(taskItem);
+                    });
+
+                    dayCell.append(taskList);
+                }
+
+                monthCalendar.append(dayCell);
+            }
+
+            const trailingSpacers = (7 - ((firstDayOffset + dates.length) % 7)) % 7;
+            for (let index = 0; index < trailingSpacers; index += 1) {
+                const spacer = document.createElement('div');
+                spacer.className = 'month-day-spacer';
+                spacer.setAttribute('aria-hidden', 'true');
+                monthCalendar.append(spacer);
+            }
+        }
+
+        function updateProgress(period, dateColumns) {
+            let completedSteps = 0;
+            let totalSteps = 0;
+            let completedTasks = 0;
+            let scheduledTasks = 0;
+
+            for (const column of dateColumns) {
+                for (const task of tasks) {
+                    if (!task.days.includes(column.day) || column.dateKey < task.createdAt) continue;
+
+                    scheduledTasks += 1;
+                    const state = task.progress[column.dateKey];
+                    if (period === 'day') {
+                        totalSteps += 1;
+                        if (state === 'complete' || state === 'minimum') {
+                            completedSteps += 1;
+                            completedTasks += 1;
+                        }
+                        continue;
+                    }
+
+                    totalSteps += 2;
+                    if (state === 'complete') {
+                        completedSteps += 2;
+                        completedTasks += 1;
+                    }
+                    if (state === 'minimum') {
+                        completedSteps += 1;
+                        completedTasks += 1;
+                    }
+                }
+            }
+
+            const percentage = totalSteps === 0 ? 0 : Math.round((completedSteps / totalSteps) * 100);
+            const progressBar = document.querySelector(`[data-progress-bar="${period}"]`);
+            const progressBarFill = document.querySelector(`[data-progress-fill="${period}"]`);
+            const progressValue = document.querySelector(`[data-progress-value="${period}"]`);
+            const progressDetail = document.querySelector(`[data-progress-detail="${period}"]`);
+
+            progressBarFill.style.width = `${percentage}%`;
+            progressBar.setAttribute('aria-valuenow', percentage);
+            progressValue.textContent = `${percentage}%`;
+            progressDetail.textContent = scheduledTasks === 0
+                ? 'Sin tareas programadas en este periodo.'
+                : `${completedTasks} de ${scheduledTasks} tareas con avance`;
+        }
+
+        function renderApp() {
+            const now = new Date();
+            const todayKey = getDateKey(now);
+            const weekColumns = getWeekColumns(now);
+            const todayColumn = weekColumns.find((column) => column.isToday);
+            const monthDates = getMonthDates(now);
+            const shortDate = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short' });
+            const fullDate = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+            const monthName = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(now);
+            const formattedFullDate = fullDate.format(now);
+
+            document.querySelector('#day-caption').textContent = formattedFullDate.charAt(0).toUpperCase() + formattedFullDate.slice(1);
+            document.querySelector('#week-caption').textContent = `Semana completa: ${shortDate.format(weekColumns[0].date)} al ${shortDate.format(weekColumns[weekColumns.length - 1].date)}`;
+            document.querySelector('#month-caption').textContent = `Mes completo: del 1 al ${monthDates.length} de ${monthName}`;
+            renderDailyTasks(todayColumn);
+            renderCalendar(weekColumns);
+            renderMonthCalendar(now, monthDates);
+            updateProgress('day', [todayColumn]);
+            updateProgress('week', weekColumns);
+            updateProgress('month', monthDates);
+            renderedDateKey = todayKey;
+        }
+
+        function refreshIfDateChanged() {
+            if (getDateKey(new Date()) !== renderedDateKey) renderApp();
+        }
+
+        function scheduleNextDayRefresh() {
+            const now = new Date();
+            const nextMidnight = new Date(now);
+            nextMidnight.setHours(24, 0, 0, 50);
+            window.setTimeout(() => {
+                refreshIfDateChanged();
+                scheduleNextDayRefresh();
+            }, nextMidnight.getTime() - now.getTime());
+        }
+
+        dashboardPanels.addEventListener('click', (event) => {
+            const editButton = event.target.closest('.task-edit-button');
+            if (editButton) {
+                const task = tasks.find((item) => item.id === editButton.dataset.taskId);
+                if (!task) return;
+
+                editingTaskId = task.id;
+                habitName.value = task.name;
+                habitDescription.value = task.description;
+                habitNormal.value = task.normal;
+                habitMinimum.value = task.minimum;
+                habitForm.querySelectorAll('input[name="emoji"]').forEach((emojiInput) => {
+                    emojiInput.checked = emojiInput.value === task.emoji;
+                });
+                habitForm.querySelectorAll('input[name="days"]').forEach((dayInput) => {
+                    dayInput.checked = task.days.includes(dayInput.value);
+                });
+                nameError.textContent = '';
+                nameError.hidden = true;
+                daysError.textContent = '';
+                submitTaskButton.textContent = 'Guardar cambios';
+                cancelEditButton.hidden = false;
+                habitForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                habitName.focus();
+                return;
+            }
+
+            const clickedButton = event.target.closest('.task-level-button');
+            if (!clickedButton || clickedButton.disabled) return;
+
+            const taskEntry = clickedButton.closest('.calendar-task');
+            const dateKey = taskEntry.dataset.dateKey;
+            if (dateKey !== getDateKey(new Date())) {
+                refreshIfDateChanged();
+                return;
+            }
+
+            const task = tasks.find((item) => item.id === taskEntry.dataset.taskId);
+            if (!task) return;
+            const selectedLevel = clickedButton.dataset.level;
+            const nextState = task.progress[dateKey] === selectedLevel ? 'pending' : selectedLevel;
+            const statusLabels = {
+                pending: 'Pendiente',
+                minimum: 'Mínimo realizado',
+                complete: 'Tarea completa realizada'
+            };
+
+            if (nextState === 'pending') {
+                delete task.progress[dateKey];
+            } else {
+                task.progress[dateKey] = nextState;
+            }
+            saveTasks();
+            renderApp();
+        });
+
+        dashboardTabs.addEventListener('click', (event) => {
+            const selectedTab = event.target.closest('[role="tab"]');
+            if (!selectedTab) return;
+
+            const selectedView = selectedTab.dataset.view;
+            dashboardTabs.querySelectorAll('[role="tab"]').forEach((tab) => {
+                const isSelected = tab === selectedTab;
+                tab.setAttribute('aria-selected', String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+            });
+            dashboardPanels.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+                panel.hidden = panel.id !== `panel-${selectedView}`;
+            });
+        });
+
+        dashboardTabs.addEventListener('keydown', (event) => {
+            const tabs = [...dashboardTabs.querySelectorAll('[role="tab"]')];
+            const selectedIndex = tabs.indexOf(document.activeElement);
+            let nextIndex;
+
+            if (event.key === 'ArrowRight') nextIndex = (selectedIndex + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') nextIndex = (selectedIndex - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') nextIndex = 0;
+            if (event.key === 'End') nextIndex = tabs.length - 1;
+            if (nextIndex === undefined) return;
+
+            event.preventDefault();
+            tabs[nextIndex].click();
+            tabs[nextIndex].focus();
+        });
+
+        habitForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = habitName.value.trim();
+            const description = habitDescription.value.trim();
+            const normal = habitNormal.value.trim();
+            const minimum = habitMinimum.value.trim();
+            const emoji = habitForm.querySelector('input[name="emoji"]:checked')?.value || defaultTaskEmoji;
+            const selectedDays = [...habitForm.querySelectorAll('input[name="days"]:checked')]
+                .map((day) => day.value);
+
+            if (!name) {
+                habitName.setCustomValidity('Escribe el nombre de la tarea.');
+                habitName.reportValidity();
+                habitName.focus();
+                return;
+            }
+
+            const normalizedName = normalizeTaskName(name);
+            const nameAlreadyExists = tasks.some((task) =>
+                task.id !== editingTaskId && normalizeTaskName(task.name) === normalizedName);
+
+            if (nameAlreadyExists) {
+                nameError.textContent = 'Ya existe una tarea con ese nombre.';
+                nameError.hidden = false;
+                habitName.focus();
+                return;
+            }
+
+            if (!description) {
+                habitDescription.setCustomValidity('Escribe una descripción para la tarea.');
+                habitDescription.reportValidity();
+                habitDescription.focus();
+                return;
+            }
+
+            if (!normal) {
+                habitNormal.setCustomValidity('Describe la tarea normal o completa.');
+                habitNormal.reportValidity();
+                habitNormal.focus();
+                return;
+            }
+
+            if (!minimum) {
+                habitMinimum.setCustomValidity('Escribe el mínimo que harás para esta tarea.');
+                habitMinimum.reportValidity();
+                habitMinimum.focus();
+                return;
+            }
+
+            if (selectedDays.length === 0) {
+                daysError.textContent = 'Selecciona al menos un día.';
+                habitForm.querySelector('input[name="days"]').focus();
+                return;
+            }
+
+            const taskToUpdate = tasks.find((task) => task.id === editingTaskId);
+            if (taskToUpdate) {
+                Object.assign(taskToUpdate, { name, description, normal, minimum, emoji, days: selectedDays });
+            } else {
+                tasks.push({
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                    createdAt: getDateKey(new Date()),
+                    name,
+                    description,
+                    normal,
+                    minimum,
+                    emoji,
+                    days: selectedDays,
+                    progress: {}
+                });
+            }
+            saveTasks();
+
+            habitForm.reset();
+            editingTaskId = null;
+            submitTaskButton.textContent = 'Agregar tarea';
+            cancelEditButton.hidden = true;
+            nameError.textContent = '';
+            nameError.hidden = true;
+            daysError.textContent = '';
+            renderApp();
+            habitName.focus();
+        });
+
+        cancelEditButton.addEventListener('click', () => {
+            habitForm.reset();
+            editingTaskId = null;
+            submitTaskButton.textContent = 'Agregar tarea';
+            cancelEditButton.hidden = true;
+            habitName.setCustomValidity('');
+            habitDescription.setCustomValidity('');
+            habitNormal.setCustomValidity('');
+            habitMinimum.setCustomValidity('');
+            nameError.textContent = '';
+            nameError.hidden = true;
+            daysError.textContent = '';
+            habitName.focus();
+        });
+
+        habitName.addEventListener('input', () => {
+            habitName.setCustomValidity('');
+            nameError.textContent = '';
+            nameError.hidden = true;
+        });
+        habitDescription.addEventListener('input', () => habitDescription.setCustomValidity(''));
+        habitNormal.addEventListener('input', () => habitNormal.setCustomValidity(''));
+        habitMinimum.addEventListener('input', () => habitMinimum.setCustomValidity(''));
+        habitForm.addEventListener('change', () => {
+            if (habitForm.querySelector('input[name="days"]:checked')) {
+                daysError.textContent = '';
+            }
+        });
+        window.addEventListener('focus', refreshIfDateChanged);
+        window.addEventListener('pageshow', refreshIfDateChanged);
+        window.addEventListener('storage', (event) => {
+            if (event.key === storageKey) {
+                tasks = loadTasks();
+                renderApp();
+            }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshIfDateChanged();
+        });
+        renderApp();
+        scheduleNextDayRefresh();
+    </script>
+</body>
+</html>
